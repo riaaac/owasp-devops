@@ -1,0 +1,7 @@
+# Playwright reports & generated BDD artifacts
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+results.json
+.features-gen/
