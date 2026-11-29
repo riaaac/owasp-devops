@@ -1,0 +1,16 @@
+# Never copy Windows host dependencies into a Linux container
+node_modules/
+
+# Exclude generated artifacts & reports
+playwright-report/
+test-results/
+blob-report/
+.features-gen/
+results.json
+
+# Exclude Git metadata, secrets, and docs
+.git/
+.gitignore
+.env
+.env.*
+README.md
