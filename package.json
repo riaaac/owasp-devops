@@ -1,0 +1,17 @@
+{
+  "name": "playwright-devops-ai-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "bddgen": "npx bddgen",
+    "test": "npx bddgen && npx playwright test",
+    "test:ui": "npx bddgen && npx playwright test --grep @ui",
+    "test:api": "npx bddgen && npx playwright test --grep @api"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.11",
+    "playwright-bdd": "9.2.1",
+    "typescript": "7.0.2"
+  }
+}

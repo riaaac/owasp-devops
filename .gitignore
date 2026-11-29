@@ -1,7 +1,9 @@
-# Playwright reports & generated BDD artifacts
+node_modules/
 playwright-report/
 test-results/
 blob-report/
 playwright/.cache/
 results.json
 .features-gen/
+.env
+.env.local
