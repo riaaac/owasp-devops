@@ -20,7 +20,7 @@ COPY . .
 RUN npm run bddgen
 
 # 7. Switch from root to the image's built-in non-root user for security
-RUN chown -R pwuser:pwuser /app
+RUN mkdir -p /app/artifacts && chown -R pwuser:pwuser /app
 USER pwuser
 
 # 8. Default command executed when the container starts

@@ -1,0 +1,47 @@
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: juice-shop-app
+    networks:
+      - app-net
+
+  nginx-proxy:
+    image: nginx:stable-alpine
+    container_name: juice-shop-proxy
+    depends_on:
+      - juice-shop
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:80/rest/admin/application-version"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 15s
+
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${TEST_IMAGE:-playwright-devops-tests:1.0}
+    container_name: playwright-runner
+    init: true
+    ipc: host
+    depends_on:
+      nginx-proxy:
+        condition: service_healthy
+    environment:
+      - CI=true
+      - BASE_URL=http://nginx-proxy
+    volumes:
+      - ./artifacts:/app/artifacts
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge

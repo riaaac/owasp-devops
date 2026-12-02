@@ -15,8 +15,8 @@ export default defineConfig({
   timeout: 30_000,
   reporter: [
     ['list'],
-    ['html', { open: 'never', outputFolder: 'playwright-report' }],
-    ['json', { outputFile: 'results.json' }],
+    ['html', { open: 'never', outputFolder: 'artifacts/playwright-report' }],
+    ['json', { outputFile: 'artifacts/results.json' }],
   ],
   use: {
     baseURL: process.env.BASE_URL || 'http://localhost:8080',

@@ -7,6 +7,7 @@ test-results/
 blob-report/
 .features-gen/
 results.json
+artifacts/
 
 # Exclude Git metadata, secrets, and docs
 .git/
